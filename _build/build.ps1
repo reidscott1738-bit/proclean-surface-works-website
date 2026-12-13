@@ -9,7 +9,7 @@ $Pages = Join-Path $PSScriptRoot 'pages'
 $Site  = 'https://procleansurfaces.com'
 $Today = (Get-Date).ToString('yyyy-MM-dd')
 $utf8  = New-Object Text.UTF8Encoding $false
-$CssV  = '20261018'
+$CssV  = '20261213'
 
 function Enc([string]$s) { [System.Net.WebUtility]::HtmlEncode($s) }
 
@@ -127,31 +127,16 @@ function Render-Reviews {
 <blockquote class="review"><p>Excellent result. Pleased with the professionalism and hustle.</p><footer>Phillip Smith, Baton Rouge</footer></blockquote>
 <blockquote class="review"><p>These young men are hard working and professional. The power washing was excellent.</p><footer>Pam Baker, Baton Rouge</footer></blockquote>
 </div>
-<p style="margin-top:28px"><a class="link-arrow" href="/reviews.html">Read our reviews</a></p>
+<p class="rev-actions"><a class="link-arrow" href="/reviews.html">Read our reviews</a><a class="link-arrow" href="$ReviewLink" rel="noopener" target="_blank">Leave a Google review</a></p>
 </div></section>
 "@
 }
 
 # ---------- Paige (Local Marketing Manager) widgets ----------
 # Embed codes come from Paige > Automation > Website & AI SEO. Placeholders: <!--paige:reviews|gallery|posts|faq-->
+$PaigeScriptTag = "<script src=`"/js/paige.js?v=$CssV`" defer></script>"
 $ReviewLink = 'https://www.giveratings.com/pro-clean-surface-works'
 $PaigeBase  = 'https://www.localmarketingmanager.com/api'
-$PaigeReviewsScript = @'
-<script>
-(function(){
-  function size(w){ if(w<450)return 1; if(w<675)return 2; if(w<918)return 3; if(w<1144)return 4; return 5; }
-  function set(){
-    var f=document.getElementById("reviewsWidget"), c=document.getElementById("reviewsWidgetContainer");
-    if(!f||!c||c.offsetWidth===0){ setTimeout(set,50); return; }
-    var src="https://www.localmarketingmanager.com/api/reviews/pro-clean-surface-works-review-widget?pageSize="+size(c.offsetWidth);
-    if(f.src!==src) f.src=src;
-  }
-  function init(){ set(); setTimeout(set,50); window.addEventListener("resize",set); }
-  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
-})();
-</script>
-'@
-
 # Homepage-only LocalBusiness block in the flat shape Paige's site checker looks for.
 # Same @id as the main graph, so search engines merge it into one business.
 $PaigeSchema = @'
@@ -176,27 +161,25 @@ $PaigeSchema = @'
 '@
 
 function Render-Paige([string]$kind) {
+  # Rendered in the site style by /js/paige.js; each block stays hidden until Paige has content for it.
+  # The data-src URLs and ids are the ones in Paige's embed codes, so Paige's site check still finds them.
   switch ($kind) {
     'reviews' {
-      $head = SecHead 'Google reviews' 'Reviews from Google' "Worked with us? <a href=`"$ReviewLink`" rel=`"noopener`" target=`"_blank`">Leave a quick review</a>. It helps other homeowners find a local crew." 'grev-h'
-      return @"
-<section class="section" aria-labelledby="grev-h"><div class="container">$head
-<div id="reviewsWidgetContainer"><iframe id="reviewsWidget" style="width:100%;border:none;min-height:300px" title="Google reviews for Pro Clean Surface Works"></iframe></div>
-<p style="margin-top:20px"><a class="btn btn-primary" href="$ReviewLink" rel="noopener" target="_blank">Leave a Google review</a></p>
-</div></section>
-$PaigeReviewsScript
-"@
+      $head = SecHead 'Google reviews' 'Fresh from Google' "The latest reviews from our Google profile. Worked with us? <a href=`"$ReviewLink`" rel=`"noopener`" target=`"_blank`">Leave a quick review</a>." 'grev-h'
+      return "<section class=`"section`" aria-labelledby=`"grev-h`" data-paige-wrap hidden><div class=`"container`">$head<div id=`"reviewsWidgetContainer`" class=`"pg-reviews`" data-paige=`"reviews`" data-src=`"$PaigeBase/reviews/pro-clean-surface-works-review-widget`"></div></div></section>"
     }
     'gallery' {
-      $head = SecHead 'Photos' 'Recent job photos' 'Fresh photos from jobs around Baton Rouge, added as we finish them.' 'pgal-h'
-      return "<section class=`"section`" aria-labelledby=`"pgal-h`"><div class=`"container`">$head<iframe src=`"$PaigeBase/images/pro-clean-surface-works-image-widget`" style=`"width:100%;border:none;min-height:480px`" loading=`"lazy`" title=`"Pro Clean Surface Works job photos`"></iframe></div></section>"
+      $limit = if ($meta.url -eq '/') { '8' } else { '0' }
+      $head = SecHead 'Photos' 'Recent job photos' 'Fresh photos from jobs around Baton Rouge, added as we finish them. Tap a photo to see it larger.' 'pgal-h'
+      return "<section class=`"section`" aria-labelledby=`"pgal-h`" data-paige-wrap hidden><div class=`"container`">$head<div class=`"pg-grid`" data-paige=`"gallery`" data-limit=`"$limit`" data-src=`"$PaigeBase/images/pro-clean-surface-works-image-widget`"></div></div></section>"
     }
     'posts' {
-      $head = SecHead 'Updates' 'Latest from Pro Clean' 'Tips, seasonal reminders and news from our Google Business Profile.' 'posts-h'
-      return "<section class=`"section bg-alt`" aria-labelledby=`"posts-h`"><div class=`"container`">$head<iframe src=`"$PaigeBase/local-posts/pro-clean-surface-works-local-posts-widget?objectFit=cover`" style=`"width:100%;min-height:480px;border:none`" loading=`"lazy`" title=`"Latest posts from Pro Clean Surface Works`"></iframe></div></section>"
+      $head = SecHead 'Updates' 'Latest from Pro Clean' 'Seasonal tips, offers and news from our Google Business Profile.' 'posts-h'
+      return "<section class=`"section bg-alt`" aria-labelledby=`"posts-h`" data-paige-wrap hidden><div class=`"container`">$head<div class=`"pg-posts`" data-paige=`"posts`" data-limit=`"3`" data-src=`"$PaigeBase/local-posts/pro-clean-surface-works-local-posts-widget?objectFit=cover`"></div></div></section>"
     }
     'faq' {
-      return "<section class=`"section`" aria-label=`"More questions`"><div class=`"container`"><div style=`"height:1100px`"><iframe src=`"$PaigeBase/questions/pro-clean-surface-works-frequently-asked-questions?textColor=%23000000&amp;backgroundColor=%23ffffff&amp;showTitle=true&amp;borderRadius=10px&amp;visibility=showAllExpanded&amp;isTransparentBackgroundApplied=false`" style=`"width:100%;height:100%;border:none`" loading=`"lazy`" id=`"ai-seo-iframe`" title=`"More pressure washing questions`"></iframe></div></div></section>"
+      # New FAQs from Paige are added to the page's own FAQ list above.
+      return "<div id=`"ai-seo-iframe`" hidden data-paige=`"faq`" data-src=`"$PaigeBase/questions/pro-clean-surface-works-frequently-asked-questions?textColor=%23000000&amp;backgroundColor=%23ffffff&amp;showTitle=true&amp;borderRadius=10px&amp;visibility=showAllExpanded&amp;isTransparentBackgroundApplied=false`"></div>"
     }
   }
 }
@@ -457,6 +440,7 @@ $(Render-Header $navKey)
 $($body.Trim())
 </main>
 $Footer
+$(if ($body -match 'data-paige=') { $PaigeScriptTag })
 </body>
 </html>
 "@
