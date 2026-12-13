@@ -152,6 +152,29 @@ $PaigeReviewsScript = @'
 </script>
 '@
 
+# Homepage-only LocalBusiness block in the flat shape Paige's site checker looks for.
+# Same @id as the main graph, so search engines merge it into one business.
+$PaigeSchema = @'
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://procleansurfaces.com/#business",
+  "name": "Pro Clean Surface Works",
+  "url": "https://procleansurfaces.com/",
+  "telephone": "+12253635220",
+  "image": "https://procleansurfaces.com/images/og-share.jpg",
+  "logo": "https://procleansurfaces.com/images/logo.png",
+  "currenciesAccepted": "USD",
+  "paymentAccepted": "Cash, Credit Card",
+  "address": { "@type": "PostalAddress", "addressLocality": "Baton Rouge", "addressRegion": "LA", "postalCode": "70808", "addressCountry": "US" },
+  "geo": { "@type": "GeoCoordinates", "latitude": 30.414169054184374, "longitude": -91.11298888515626 },
+  "areaServed": [ { "@type": "City", "name": "Baton Rouge" }, { "@type": "City", "name": "Prairieville" }, { "@type": "City", "name": "St. George" } ],
+  "sameAs": [ "https://www.instagram.com/procleansurfaces" ]
+}
+</script>
+'@
+
 function Render-Paige([string]$kind) {
   switch ($kind) {
     'reviews' {
@@ -426,6 +449,7 @@ $preload
 <link rel="apple-touch-icon" href="/images/logo.png">
 <link rel="stylesheet" href="/css/site.css?v=$CssV">
 <script type="application/ld+json">$ldJson</script>
+$(if ($meta.url -eq '/') { $PaigeSchema })
 </head>
 <body class="$bodyClass">
 $(Render-Header $navKey)
