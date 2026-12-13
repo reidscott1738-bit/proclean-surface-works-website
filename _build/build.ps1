@@ -171,11 +171,11 @@ function Render-Paige([string]$kind) {
     'gallery' {
       $limit = if ($meta.url -eq '/') { '8' } else { '0' }
       $head = SecHead 'Photos' 'Recent job photos' 'Fresh photos from jobs around Baton Rouge, added as we finish them. Tap a photo to see it larger.' 'pgal-h'
-      return "<section class=`"section`" aria-labelledby=`"pgal-h`" data-paige-wrap hidden><div class=`"container`">$head<div class=`"pg-grid`" data-paige=`"gallery`" data-limit=`"$limit`" data-src=`"$PaigeBase/images/pro-clean-surface-works-image-widget`"></div><noscript><iframe src=`"$PaigeBase/images/pro-clean-surface-works-image-widget`" style=`"width:100%;border:none;min-height:480px`" title=`"Images Widget`"></iframe></noscript></div></section>"
+      return "<section class=`"section`" aria-labelledby=`"pgal-h`" data-paige-wrap hidden><div class=`"container`">$head<div class=`"pg-grid`" data-paige=`"gallery`" data-limit=`"$limit`" data-src=`"$PaigeBase/images/pro-clean-surface-works-image-widget`"></div><template class=`"pg-embed`"><iframe src=`"$PaigeBase/images/pro-clean-surface-works-image-widget`" style=`"width:100%;border:none;min-height:480px`" title=`"Images Widget`"></iframe></template></div></section>"
     }
     'posts' {
       $head = SecHead 'Updates' 'Latest from Pro Clean' 'Seasonal tips, offers and news from our Google Business Profile.' 'posts-h'
-      return "<section class=`"section bg-alt`" aria-labelledby=`"posts-h`" data-paige-wrap hidden><div class=`"container`">$head<div class=`"pg-posts`" data-paige=`"posts`" data-limit=`"3`" data-src=`"$PaigeBase/local-posts/pro-clean-surface-works-local-posts-widget?objectFit=cover`"></div><noscript><iframe src=`"$PaigeBase/local-posts/pro-clean-surface-works-local-posts-widget?objectFit=cover`" style=`"width:100%;min-height:480px;border:none`" title=`"Local Posts Widget`"></iframe></noscript></div></section>"
+      return "<section class=`"section bg-alt`" aria-labelledby=`"posts-h`" data-paige-wrap hidden><div class=`"container`">$head<div class=`"pg-posts`" data-paige=`"posts`" data-limit=`"3`" data-src=`"$PaigeBase/local-posts/pro-clean-surface-works-local-posts-widget?objectFit=cover`"></div><template class=`"pg-embed`"><iframe src=`"$PaigeBase/local-posts/pro-clean-surface-works-local-posts-widget?objectFit=cover`" style=`"width:100%;min-height:480px;border:none`" title=`"Local Posts Widget`"></iframe></template></div></section>"
     }
     'faq' {
       # New FAQs from Paige are added to the page's own FAQ list above.
