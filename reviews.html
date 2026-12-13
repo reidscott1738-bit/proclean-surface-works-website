@@ -70,14 +70,31 @@
     </div>
   </div>
 </section>
+<section class="section" aria-labelledby="grev-h"><div class="container"><div class="sec-head"><p class="label">Google reviews</p><h2 id="grev-h" class="h2">Reviews from Google</h2><p class="lede">Worked with us? <a href="https://www.giveratings.com/pro-clean-surface-works" rel="noopener" target="_blank">Leave a quick review</a>. It helps other homeowners find a local crew.</p></div>
+<div id="reviewsWidgetContainer"><iframe id="reviewsWidget" style="width:100%;border:none;min-height:300px" title="Google reviews for Pro Clean Surface Works"></iframe></div>
+<p style="margin-top:20px"><a class="btn btn-primary" href="https://www.giveratings.com/pro-clean-surface-works" rel="noopener" target="_blank">Leave a Google review</a></p>
+</div></section>
+<script>
+(function(){
+  function size(w){ if(w<450)return 1; if(w<675)return 2; if(w<918)return 3; if(w<1144)return 4; return 5; }
+  function set(){
+    var f=document.getElementById("reviewsWidget"), c=document.getElementById("reviewsWidgetContainer");
+    if(!f||!c||c.offsetWidth===0){ setTimeout(set,50); return; }
+    var src="https://www.localmarketingmanager.com/api/reviews/pro-clean-surface-works-review-widget?pageSize="+size(c.offsetWidth);
+    if(f.src!==src) f.src=src;
+  }
+  function init(){ set(); setTimeout(set,50); window.addEventListener("resize",set); }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
+})();
+</script>
 <section class="section bg-stone">
   <div class="container cta-strip">
     <div>
       <p class="label">Had us out?</p>
       <h2 class="h2">A quick review helps other homeowners find a local crew.</h2>
-      <p class="lede" style="margin-top:12px">It means a lot to a small business. Search &ldquo;Pro Clean Surface Works&rdquo; on Google and tap &ldquo;Write a review.&rdquo;</p>
+      <p class="lede" style="margin-top:12px">It means a lot to a small business. Tap the button and it takes about a minute.</p>
     </div>
-    <a class="btn btn-outline" href="https://www.google.com/search?q=Pro+Clean+Surface+Works+Baton+Rouge" rel="noopener" target="_blank">Find us on Google</a>
+    <a class="btn btn-primary" href="https://www.giveratings.com/pro-clean-surface-works" rel="noopener" target="_blank">Leave a Google review</a>
   </div>
 </section>
 <section class="section bg-alt" aria-labelledby="work-h"><div class="container"><div class="sec-head-row"><div class="sec-head"><p class="label">Real results</p><h2 id="work-h" class="h2">The work behind the reviews</h2><p class="lede">Real jobs from around Baton Rouge. Same surface, before and after.</p></div><a class="btn btn-outline" href="/our-work/">See all projects</a></div><div class="work-row"><figure class="ba"><div class="ba-pair"><div class="ba-side"><img src="/images/ba-driveway-white-before.webp" srcset="/images/ba-driveway-white-before-420.webp 420w, /images/ba-driveway-white-before.webp 720w" sizes="(max-width:900px) 50vw, 200px" width="720" height="900" loading="lazy" decoding="async" alt="Before cleaning: driveway and brick-edged front walk on a white brick home"><span class="chip">Before</span></div><div class="ba-side"><img src="/images/ba-driveway-white-after.webp" srcset="/images/ba-driveway-white-after-420.webp 420w, /images/ba-driveway-white-after.webp 720w" sizes="(max-width:900px) 50vw, 200px" width="720" height="900" loading="lazy" decoding="async" alt="After cleaning: driveway and brick-edged front walk on a white brick home"><span class="chip chip-after">After</span></div></div><figcaption><p class="ba-title">Driveway with brick border</p><p class="ba-meta">Baton Rouge area</p></figcaption></figure><figure class="ba"><div class="ba-pair"><div class="ba-side"><img src="/images/ba-driveway-curb-before.webp" srcset="/images/ba-driveway-curb-before-420.webp 420w, /images/ba-driveway-curb-before.webp 720w" sizes="(max-width:900px) 50vw, 200px" width="720" height="900" loading="lazy" decoding="async" alt="Before cleaning: driveway, curb and street-side sidewalk"><span class="chip">Before</span></div><div class="ba-side"><img src="/images/ba-driveway-curb-after.webp" srcset="/images/ba-driveway-curb-after-420.webp 420w, /images/ba-driveway-curb-after.webp 720w" sizes="(max-width:900px) 50vw, 200px" width="720" height="900" loading="lazy" decoding="async" alt="After cleaning: driveway, curb and street-side sidewalk"><span class="chip chip-after">After</span></div></div><figcaption><p class="ba-title">Cul-de-sac driveway</p><p class="ba-meta">Baton Rouge area</p></figcaption></figure><figure class="ba"><div class="ba-pair"><div class="ba-side"><img src="/images/ba-entry-before.webp" srcset="/images/ba-entry-before-420.webp 420w, /images/ba-entry-before.webp 720w" sizes="(max-width:900px) 50vw, 200px" width="720" height="900" loading="lazy" decoding="async" alt="Before cleaning: covered front entry"><span class="chip">Before</span></div><div class="ba-side"><img src="/images/ba-entry-after.webp" srcset="/images/ba-entry-after-420.webp 420w, /images/ba-entry-after.webp 720w" sizes="(max-width:900px) 50vw, 200px" width="720" height="900" loading="lazy" decoding="async" alt="After cleaning: covered front entry"><span class="chip chip-after">After</span></div></div><figcaption><p class="ba-title">Front entry</p><p class="ba-meta">Baton Rouge area</p></figcaption></figure></div></div></section>

@@ -132,6 +132,52 @@ function Render-Reviews {
 "@
 }
 
+# ---------- Paige (Local Marketing Manager) widgets ----------
+# Embed codes come from Paige > Automation > Website & AI SEO. Placeholders: <!--paige:reviews|gallery|posts|faq-->
+$ReviewLink = 'https://www.giveratings.com/pro-clean-surface-works'
+$PaigeBase  = 'https://www.localmarketingmanager.com/api'
+$PaigeReviewsScript = @'
+<script>
+(function(){
+  function size(w){ if(w<450)return 1; if(w<675)return 2; if(w<918)return 3; if(w<1144)return 4; return 5; }
+  function set(){
+    var f=document.getElementById("reviewsWidget"), c=document.getElementById("reviewsWidgetContainer");
+    if(!f||!c||c.offsetWidth===0){ setTimeout(set,50); return; }
+    var src="https://www.localmarketingmanager.com/api/reviews/pro-clean-surface-works-review-widget?pageSize="+size(c.offsetWidth);
+    if(f.src!==src) f.src=src;
+  }
+  function init(){ set(); setTimeout(set,50); window.addEventListener("resize",set); }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
+})();
+</script>
+'@
+
+function Render-Paige([string]$kind) {
+  switch ($kind) {
+    'reviews' {
+      $head = SecHead 'Google reviews' 'Reviews from Google' "Worked with us? <a href=`"$ReviewLink`" rel=`"noopener`" target=`"_blank`">Leave a quick review</a>. It helps other homeowners find a local crew." 'grev-h'
+      return @"
+<section class="section" aria-labelledby="grev-h"><div class="container">$head
+<div id="reviewsWidgetContainer"><iframe id="reviewsWidget" style="width:100%;border:none;min-height:300px" title="Google reviews for Pro Clean Surface Works"></iframe></div>
+<p style="margin-top:20px"><a class="btn btn-primary" href="$ReviewLink" rel="noopener" target="_blank">Leave a Google review</a></p>
+</div></section>
+$PaigeReviewsScript
+"@
+    }
+    'gallery' {
+      $head = SecHead 'Photos' 'Recent job photos' 'Fresh photos from jobs around Baton Rouge, added as we finish them.' 'pgal-h'
+      return "<section class=`"section`" aria-labelledby=`"pgal-h`"><div class=`"container`">$head<iframe src=`"$PaigeBase/images/pro-clean-surface-works-image-widget`" style=`"width:100%;border:none;min-height:480px`" loading=`"lazy`" title=`"Pro Clean Surface Works job photos`"></iframe></div></section>"
+    }
+    'posts' {
+      $head = SecHead 'Updates' 'Latest from Pro Clean' 'Tips, seasonal reminders and news from our Google Business Profile.' 'posts-h'
+      return "<section class=`"section bg-alt`" aria-labelledby=`"posts-h`"><div class=`"container`">$head<iframe src=`"$PaigeBase/local-posts/pro-clean-surface-works-local-posts-widget?objectFit=cover`" style=`"width:100%;min-height:480px;border:none`" loading=`"lazy`" title=`"Latest posts from Pro Clean Surface Works`"></iframe></div></section>"
+    }
+    'faq' {
+      return "<section class=`"section`" aria-label=`"More questions`"><div class=`"container`"><div style=`"height:1100px`"><iframe src=`"$PaigeBase/questions/pro-clean-surface-works-frequently-asked-questions?textColor=%23000000&amp;backgroundColor=%23ffffff&amp;showTitle=true&amp;borderRadius=10px&amp;visibility=showAllExpanded&amp;isTransparentBackgroundApplied=false`" style=`"width:100%;height:100%;border:none`" loading=`"lazy`" id=`"ai-seo-iframe`" title=`"More pressure washing questions`"></iframe></div></div></section>"
+    }
+  }
+}
+
 function Render-Areas {
   $sb = New-Object Text.StringBuilder
   [void]$sb.Append('<div class="area-cols">')
@@ -291,6 +337,7 @@ foreach ($file in Get-ChildItem $Pages -Filter *.html | Sort-Object Name) {
   $body = [regex]::Replace($body, '<!--quote(?:\|([^|]*)\|([^>]*))?-->', { param($x) Render-Quote $x.Groups[1].Value $x.Groups[2].Value })
   $body = [regex]::Replace($body, '<!--work:([a-z,-]+)(?:\|([^>]*))?-->', { param($x) Render-Work $x.Groups[1].Value $x.Groups[2].Value })
   $body = [regex]::Replace($body, '<!--pair:([a-z-]+)(?::(lg|sm|hero))?-->', { param($x) $s = if ($x.Groups[2].Value) { $x.Groups[2].Value } else { 'lg' }; Render-Pair $x.Groups[1].Value $s })
+  $body = [regex]::Replace($body, '<!--paige:(reviews|gallery|posts|faq)-->', { param($x) Render-Paige $x.Groups[1].Value })
   if ($body -match '<!--(?!crumbs)[a-z]+[:|-]') { Write-Warning "Unrendered placeholder in $($file.Name)" }
 
   # breadcrumbs
