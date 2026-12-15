@@ -428,8 +428,9 @@ foreach ($file in Get-ChildItem $Pages -Filter *.html | Sort-Object Name) {
 <link rel="preload" as="font" type="font/woff2" href="/fonts/barlow-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/barlow-sc-800i.woff2" crossorigin>
 $preload
-<link rel="icon" href="/images/logo.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/images/logo.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/images/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/site.css?v=$CssV">
 <script type="application/ld+json">$ldJson</script>
 $(if ($meta.url -eq '/') { $PaigeSchema })
